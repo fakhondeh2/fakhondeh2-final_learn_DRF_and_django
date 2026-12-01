@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+    {% for product in notes %}
+        <a href="{% url 'notes:detail_fbv'product.id %}">
+            {{ product }}<br>
+        </a>
+        <hr>
+    {% endfor %}
+
+    {% for product in object_list %}
+        <a href="{% url 'notes:detail_cbv'product.id %}">
+            {{ product }}<br>
+        </a>
+        <hr>
+    {% endfor %}
+
+</body>
+</html>

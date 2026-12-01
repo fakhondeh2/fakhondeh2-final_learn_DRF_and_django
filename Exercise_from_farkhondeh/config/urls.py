@@ -24,4 +24,5 @@ urlpatterns = [
 
     path('admin/', admin.site.urls),
     path('', include('blog.urls') , name='blog'),
+    path('notes/', include('notes.urls') , name='notes'),
 ]
