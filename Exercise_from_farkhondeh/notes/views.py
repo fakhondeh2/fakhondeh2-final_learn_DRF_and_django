@@ -25,6 +25,6 @@ class NotesDetailView_cbv(DetailView):
 
 
 def NotesDetailtView_fbv(request,pk):
-    note = Notes.objects.filter(id=pk)
+    note = Notes.objects.get(id=pk)
     context = {'note': note}
     return render(request,"note_detail.html",context)
