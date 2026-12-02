@@ -1,3 +1,4 @@
+
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 
@@ -5,8 +6,8 @@ from django.db import models
 
 
 class Author(models.Model):
-    name = models.CharField(max_length=100)
-    bio = models.TextField()
+    name = models.CharField(max_length=100, verbose_name="نام نویسنده", help_text="لطفا نام نویسنده را وارد کنید")
+    bio = models.TextField(verbose_name="زندگی‌نامه", help_text="لطفا زندگی‌نامه نویسنده را وارد کنید")
 
     def __str__(self):
         return self.name
@@ -18,11 +19,11 @@ class Author(models.Model):
         ordering = ['name']
 
 class Book (models.Model):
-    title = models.CharField(max_length=100)
-    isbn = models.CharField(max_length=17)
-    price = models.DecimalField(max_digits=10,decimal_places=2)
-    published_date = models.DateField()
-    author = models.ForeignKey(Author, on_delete=models.CASCADE)
+    title = models.CharField(max_length=100 , verbose_name="عنوان" , help_text="لطفا نام کتاب را وارد کنید")
+    isbn = models.CharField(max_length=17 , unique=True, verbose_name="شابک", help_text="لطفا کد شابک کتاب را وارد کنید")
+    price = models.DecimalField(max_digits=10,decimal_places=2, verbose_name="قیمت", help_text="لطفا قیمت کتاب را وارد کنید")
+    published_date = models.DateField(verbose_name="تاریخ انتشار", help_text="لطفا تاریخ انتشار کتاب را وارد کنید")
+    author = models.ForeignKey(Author, on_delete=models.CASCADE, verbose_name="نویسنده", help_text="نویسنده این کتاب را انتخاب کنید")
 
     def __str__(self):
         return self.title
@@ -36,10 +37,10 @@ class Book (models.Model):
 
 
 class Review (models.Model):
-    book = models.ForeignKey(Book, on_delete=models.CASCADE)
-    rating = models.IntegerField(validators=[MinValueValidator(1) , MaxValueValidator(5)])
-    comment = models.TextField()
-    created_at = models.DateTimeField(auto_now_add=True)
+    book = models.ForeignKey(Book, on_delete=models.CASCADE, verbose_name="کتاب", help_text="کتاب موردنظر را انتخاب کنید")
+    rating = models.IntegerField(validators=[MinValueValidator(1) , MaxValueValidator(5)], verbose_name="امتیاز", help_text="امتیازی بین ۱ تا ۵ برای کتاب وارد کنید")
+    comment = models.TextField(verbose_name="نظر", help_text="نظر خود را درباره کتاب بنویسید")
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name="تاریخ ثبت نظر", help_text="زمان ثبت نظر به صورت خودکار ذخیره می‌شود")
 
     def __str__(self):
         return f"{self.book.title} - {self.rating}/5"
