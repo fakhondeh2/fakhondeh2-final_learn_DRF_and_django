@@ -17,8 +17,9 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
-from shop.views import shop_index
+from shop.views import shop_index, book_review_fbv, book_review_cbv
 
 urlpatterns = [
-    path('', shop_index, name='index'),
+    path('fbv/<int:pk>', book_review_fbv, name='book_review_fbv'),
+    path('cbv/<int:pk>',book_review_cbv.as_view() , name='book_review_fbv'),
 ]

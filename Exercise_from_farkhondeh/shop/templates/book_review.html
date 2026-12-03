@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    {% for review in book.reviews %}
+        book name : {{ review.book.title }}
+        <br>
+        rait number : {{ review.rating }}
+        <br>
+        text : {{ review.comment }}
+        <br>
+        <hr>
+    {% endfor %}
+    <h3>{{ book.auther }}</h3>
+</body>
+</html>

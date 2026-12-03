@@ -21,9 +21,10 @@ class Author(models.Model):
 class Book (models.Model):
     title = models.CharField(max_length=100 , verbose_name="عنوان" , help_text="لطفا نام کتاب را وارد کنید")
     isbn = models.CharField(max_length=17 , unique=True, verbose_name="شابک", help_text="لطفا کد شابک کتاب را وارد کنید")
+    stock = models.PositiveIntegerField(verbose_name="موجودی در انبار", help_text="لطفا تعداد موجودی در انبار را وارد کنید")
     price = models.DecimalField(max_digits=10,decimal_places=2, verbose_name="قیمت", help_text="لطفا قیمت کتاب را وارد کنید")
     published_date = models.DateField(verbose_name="تاریخ انتشار", help_text="لطفا تاریخ انتشار کتاب را وارد کنید")
-    author = models.ForeignKey(Author, on_delete=models.CASCADE, verbose_name="نویسنده", help_text="نویسنده این کتاب را انتخاب کنید")
+    author = models.ForeignKey(Author, on_delete=models.CASCADE, related_name="book" ,verbose_name="نویسنده", help_text="نویسنده این کتاب را انتخاب کنید")
 
     def __str__(self):
         return self.title
@@ -37,7 +38,7 @@ class Book (models.Model):
 
 
 class Review (models.Model):
-    book = models.ForeignKey(Book, on_delete=models.CASCADE, verbose_name="کتاب", help_text="کتاب موردنظر را انتخاب کنید")
+    book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name="review" ,verbose_name="کتاب", help_text="کتاب موردنظر را انتخاب کنید")
     rating = models.IntegerField(validators=[MinValueValidator(1) , MaxValueValidator(5)], verbose_name="امتیاز", help_text="امتیازی بین ۱ تا ۵ برای کتاب وارد کنید")
     comment = models.TextField(verbose_name="نظر", help_text="نظر خود را درباره کتاب بنویسید")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="تاریخ ثبت نظر", help_text="زمان ثبت نظر به صورت خودکار ذخیره می‌شود")
