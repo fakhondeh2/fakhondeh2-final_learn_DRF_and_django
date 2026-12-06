@@ -19,7 +19,8 @@ from django.urls import path , include
 
 import blog
 from blog.views import index
-from config import settings
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
 
