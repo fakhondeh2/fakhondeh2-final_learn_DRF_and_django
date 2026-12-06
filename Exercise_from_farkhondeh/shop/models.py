@@ -1,13 +1,33 @@
+import os
+import random
 
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 
-# Create your models here.
+def get_file_extension(filename):
+    Base_name = os.path.basename(filename)
+    name, ext = os.path.splitext(Base_name)
+    return name, ext
 
+def upload_image(instance, filename):
+    rand_name = random.randint(1, 9999999999999999999999)
+    name, ext = get_file_extension(filename)
+    final_name = f"{instance.id}-{instance.title}-{rand_name}{ext}"
+    return f"products/{final_name}"
+
+
+
+
+# Create your models here.
+class Profile(models.Model):
+
+    date_of_birth = models.DateField(verbose_name="تاریخ تولد" , help_text="لطفا تاریخ تولدتان را وارد کنید")
+    website = models.URLField(verbose_name="وبسایت" , help_text="لطفا آدرس نمونه کار (وبسایت ) خود را وارد کنید")
 
 class Author(models.Model):
     name = models.CharField(max_length=100, verbose_name="نام نویسنده", help_text="لطفا نام نویسنده را وارد کنید")
     bio = models.TextField(verbose_name="زندگی‌نامه", help_text="لطفا زندگی‌نامه نویسنده را وارد کنید")
+    profile = models.OneToOneField(Profile , on_delete=models.CASCADE , related_name="author")
 
     def __str__(self):
         return self.name
@@ -18,6 +38,22 @@ class Author(models.Model):
         verbose_name_plural = 'Authors'
         ordering = ['name']
 
+
+class Tag (models.Model):
+    name = models.CharField(max_length=150 , verbose_name="نام تگ" , help_text="لطفا اسم تگ رو وارد کنید")
+
+
+    def __str__(self):
+        return self.name
+    class Meta:
+        db_table = 'Tag'
+        verbose_name = 'Tag'
+        verbose_name_plural = 'Tags'
+        ordering = ['name']
+
+
+
+
 class Book (models.Model):
     title = models.CharField(max_length=100 , verbose_name="عنوان" , help_text="لطفا نام کتاب را وارد کنید")
     isbn = models.CharField(max_length=17 , unique=True, verbose_name="شابک", help_text="لطفا کد شابک کتاب را وارد کنید")
@@ -25,6 +61,9 @@ class Book (models.Model):
     price = models.DecimalField(max_digits=10,decimal_places=2, verbose_name="قیمت", help_text="لطفا قیمت کتاب را وارد کنید")
     published_date = models.DateField(verbose_name="تاریخ انتشار", help_text="لطفا تاریخ انتشار کتاب را وارد کنید")
     author = models.ForeignKey(Author, on_delete=models.CASCADE, related_name="book" ,verbose_name="نویسنده", help_text="نویسنده این کتاب را انتخاب کنید")
+    is_available=models.BooleanField(default=True , verbose_name="وضعیت دسترسی",help_text="وضعیت دسترسی کاربران به کتاب را انتخاب کنید")
+    tags = models.ManyToManyField(Tag,related_name="book_tags" , verbose_name="تگ ها",help_text="لطفا تگ های کتاب را وارد کنید")
+    cover = models.ImageField(upload_to=)
 
     def __str__(self):
         return self.title

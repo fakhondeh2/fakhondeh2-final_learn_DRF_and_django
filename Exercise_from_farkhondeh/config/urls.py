@@ -19,6 +19,7 @@ from django.urls import path , include
 
 import blog
 from blog.views import index
+from config import settings
 
 urlpatterns = [
 
@@ -27,3 +28,9 @@ urlpatterns = [
     path('notes/', include('notes.urls') , name='notes'),
     path('shop/', include('shop.urls') , name='shop'),
 ]
+
+
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    urlpatterns = urlpatterns + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
