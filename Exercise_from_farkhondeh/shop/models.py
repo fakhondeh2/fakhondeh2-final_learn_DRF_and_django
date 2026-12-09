@@ -67,7 +67,7 @@ class Book (models.Model):
         ("en","english"),
         ("ar","arabic"),
     ]
-    title = models.CharField(max_length=100 , verbose_name="عنوان" , help_text="لطفا نام کتاب را وارد کنید")
+    title = models.CharField(max_length=100 , verbose_name="عنوان" , help_text="لطفا نام کتاب را وارد کنید" , db_index=True)
     isbn = models.CharField(max_length=17 , unique=True, verbose_name="شابک", help_text="لطفا کد شابک کتاب را وارد کنید")
     stock = models.PositiveIntegerField(verbose_name="موجودی در انبار", help_text="لطفا تعداد موجودی در انبار را وارد کنید",default=0)
     price = models.DecimalField(max_digits=10,decimal_places=2, verbose_name="قیمت", help_text="لطفا قیمت کتاب را وارد کنید")
