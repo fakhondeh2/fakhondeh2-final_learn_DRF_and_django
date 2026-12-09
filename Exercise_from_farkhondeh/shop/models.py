@@ -3,6 +3,8 @@ import random
 
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
+from django.db.models.fields import CharField
+
 
 def get_file_extension(filename):
     Base_name = os.path.basename(filename)
@@ -61,6 +63,11 @@ class Tag (models.Model):
 
 
 class Book (models.Model):
+    LANGUAGE_CHOICES = [
+        ("fa","persian"),
+        ("en","english"),
+        ("ar","arabic"),
+    ]
     title = models.CharField(max_length=100 , verbose_name="عنوان" , help_text="لطفا نام کتاب را وارد کنید")
     isbn = models.CharField(max_length=17 , unique=True, verbose_name="شابک", help_text="لطفا کد شابک کتاب را وارد کنید")
     stock = models.PositiveIntegerField(verbose_name="موجودی در انبار", help_text="لطفا تعداد موجودی در انبار را وارد کنید",default=0)
@@ -70,6 +77,7 @@ class Book (models.Model):
     is_available=models.BooleanField(default=True , verbose_name="وضعیت دسترسی",help_text="وضعیت دسترسی کاربران به کتاب را انتخاب کنید")
     tags = models.ManyToManyField(Tag,related_name="book_tags" , verbose_name="تگ ها",help_text="لطفا تگ های کتاب را وارد کنید")
     cover = models.ImageField(upload_to=upload_image , null=True , blank=True)
+    language = CharField(max_length=2 , choices=LANGUAGE_CHOICES , default="fa")
 
     def __str__(self):
         return self.title
