@@ -13,8 +13,13 @@ def upload_image(instance, filename):
     rand_name = random.randint(1, 9999999999999999999999)
     name, ext = get_file_extension(filename)
     final_name = f"{instance.id}-{instance.title}-{rand_name}{ext}"
-    return f"products/{final_name}"
+    return f"cover/{final_name}"
 
+def upload_file(instance, filename):
+    rand_name = random.randint(1, 9999999999999999999999)
+    name, ext = get_file_extension(filename)
+    final_name = f"{instance.id}-{instance.name}-{rand_name}{ext}"
+    return f"resume/{final_name}"
 
 
 
@@ -28,6 +33,7 @@ class Author(models.Model):
     name = models.CharField(max_length=100, verbose_name="نام نویسنده", help_text="لطفا نام نویسنده را وارد کنید")
     bio = models.TextField(verbose_name="زندگی‌نامه", help_text="لطفا زندگی‌نامه نویسنده را وارد کنید")
     profile = models.OneToOneField(Profile , on_delete=models.CASCADE , related_name="author")
+    resume = models.FileField(upload_to=upload_file , null=True , blank=True)
 
     def __str__(self):
         return self.name
@@ -63,7 +69,7 @@ class Book (models.Model):
     author = models.ForeignKey(Author, on_delete=models.CASCADE, related_name="book" ,verbose_name="نویسنده", help_text="نویسنده این کتاب را انتخاب کنید")
     is_available=models.BooleanField(default=True , verbose_name="وضعیت دسترسی",help_text="وضعیت دسترسی کاربران به کتاب را انتخاب کنید")
     tags = models.ManyToManyField(Tag,related_name="book_tags" , verbose_name="تگ ها",help_text="لطفا تگ های کتاب را وارد کنید")
-    cover = models.ImageField(upload_to=)
+    cover = models.ImageField(upload_to=upload_image , null=True , blank=True)
 
     def __str__(self):
         return self.title

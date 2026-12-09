@@ -1,5 +1,5 @@
 from typing import Any
-
+from django.conf import settings
 from django.http import HttpResponse, HttpRequest
 from django.shortcuts import render
 from django.views.generic.list import ListView
@@ -33,4 +33,5 @@ class book_review_cbv(ListView):
 
 
 
-
+def show_site_name(request):
+    return HttpResponse("<h1>my site name</h1>")
