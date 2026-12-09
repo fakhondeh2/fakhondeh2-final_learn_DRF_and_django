@@ -63,7 +63,7 @@ class Tag (models.Model):
 class Book (models.Model):
     title = models.CharField(max_length=100 , verbose_name="عنوان" , help_text="لطفا نام کتاب را وارد کنید")
     isbn = models.CharField(max_length=17 , unique=True, verbose_name="شابک", help_text="لطفا کد شابک کتاب را وارد کنید")
-    stock = models.PositiveIntegerField(verbose_name="موجودی در انبار", help_text="لطفا تعداد موجودی در انبار را وارد کنید")
+    stock = models.PositiveIntegerField(verbose_name="موجودی در انبار", help_text="لطفا تعداد موجودی در انبار را وارد کنید",default=0)
     price = models.DecimalField(max_digits=10,decimal_places=2, verbose_name="قیمت", help_text="لطفا قیمت کتاب را وارد کنید")
     published_date = models.DateField(verbose_name="تاریخ انتشار", help_text="لطفا تاریخ انتشار کتاب را وارد کنید")
     author = models.ForeignKey(Author, on_delete=models.CASCADE, related_name="book" ,verbose_name="نویسنده", help_text="نویسنده این کتاب را انتخاب کنید")
