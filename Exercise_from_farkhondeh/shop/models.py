@@ -31,7 +31,7 @@ class Profile(models.Model):
 
 class Author(models.Model):
     name = models.CharField(max_length=100, verbose_name="نام نویسنده", help_text="لطفا نام نویسنده را وارد کنید")
-    bio = models.TextField(verbose_name="زندگی‌نامه", help_text="لطفا زندگی‌نامه نویسنده را وارد کنید")
+    bio = models.TextField(verbose_name="زندگی‌نامه", help_text="لطفا زندگی‌نامه نویسنده را وارد کنید" , null=True, blank=True)
     profile = models.OneToOneField(Profile , on_delete=models.CASCADE , related_name="author")
     resume = models.FileField(upload_to=upload_file , null=True , blank=True)
 
