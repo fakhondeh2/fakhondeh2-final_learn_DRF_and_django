@@ -34,7 +34,7 @@ class Author(models.Model):
     name = models.CharField(max_length=100, verbose_name="نام نویسنده", help_text="لطفا نام نویسنده را وارد کنید")
     bio = models.TextField(verbose_name="زندگی‌نامه", help_text="لطفا زندگی‌نامه نویسنده را وارد کنید" , null=True, blank=True)
     profile = models.OneToOneField(Profile , on_delete=models.CASCADE , related_name="author")
-    resume = models.FileField(upload_to=upload_file , null=True , blank=True)
+    resume = models.FileField(upload_to=upload_file , null=True , blank=True , verbose_name="رزومه", help_text="فایل رزومه نویسنده را بارگذاری کنید")
 
     def __str__(self):
         return self.name
@@ -75,8 +75,8 @@ class Book (models.Model):
     author = models.ForeignKey(Author, on_delete=models.CASCADE, related_name="book" ,verbose_name="نویسنده", help_text="نویسنده این کتاب را انتخاب کنید")
     is_available=models.BooleanField(default=True , verbose_name="وضعیت دسترسی",help_text="وضعیت دسترسی کاربران به کتاب را انتخاب کنید")
     tags = models.ManyToManyField(Tag,related_name="book_tags" , verbose_name="تگ ها",help_text="لطفا تگ های کتاب را وارد کنید")
-    cover = models.ImageField(upload_to=upload_image , null=True , blank=True)
-    language = models.CharField(max_length=2 , choices=LANGUAGE_CHOICES , default="fa")
+    cover = models.ImageField(upload_to=upload_image , null=True , blank=True , verbose_name="جلد کتاب", help_text="تصویر جلد کتاب را بارگذاری کنید")
+    language = models.CharField(max_length=2 , choices=LANGUAGE_CHOICES , default="fa", verbose_name="زبان", help_text="زبان کتاب را انتخاب کنید")
 
     def __str__(self):
         return self.title
