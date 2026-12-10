@@ -26,9 +26,14 @@ def upload_file(instance, filename):
 
 # Create your models here.
 class Profile(models.Model):
-
     date_of_birth = models.DateField(verbose_name="تاریخ تولد" , help_text="لطفا تاریخ تولدتان را وارد کنید")
     website = models.URLField(verbose_name="وبسایت" , help_text="لطفا آدرس نمونه کار (وبسایت ) خود را وارد کنید")
+    def __str__(self):
+        if hasattr(self, 'author'):
+            return self.author.name
+        return str(self.id)
+
+
 
 class Author(models.Model):
     name = models.CharField(max_length=100, verbose_name="نام نویسنده", help_text="لطفا نام نویسنده را وارد کنید")

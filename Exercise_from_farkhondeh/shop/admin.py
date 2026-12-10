@@ -1,6 +1,7 @@
 from django.contrib import admin
 
-from shop.models import Book, Review, Author
+from shop.models import Book, Review, Author, Profile
+
 
 # Register your models here.
 
@@ -21,3 +22,14 @@ class ReviewAdmin(admin.ModelAdmin):
 @admin.register(Author)
 class AuthorAdmin(admin.ModelAdmin):
     list_display = ['__str__','name','bio']
+
+
+@admin.register(Profile)
+class ProfileAdmin(admin.ModelAdmin):
+    list_display = ['__str__','date_of_birth','author_name']
+
+    def author_name(self,obj):
+        if hasattr(obj,'author'):
+            return obj.author.name
+        else:
+            return 'No Author'
