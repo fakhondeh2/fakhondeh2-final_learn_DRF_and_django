@@ -33,6 +33,12 @@ class Profile(models.Model):
             return self.author.name
         return str(self.id)
 
+    class Meta:
+        db_table = 'Profile'
+        verbose_name = 'profile'
+        verbose_name_plural = 'profiles'
+        ordering = ['Profile.author.name']
+
 
 
 class Author(models.Model):
