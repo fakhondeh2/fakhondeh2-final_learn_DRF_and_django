@@ -37,7 +37,7 @@ class Profile(models.Model):
         db_table = 'Profile'
         verbose_name = 'profile'
         verbose_name_plural = 'profiles'
-        ordering = ['Profile.author.name']
+        ordering = ['author__name']
 
 
 
