@@ -1,5 +1,6 @@
 from typing import Any
 from django.conf import settings
+from django.db.models import QuerySet
 from django.http import HttpResponse, HttpRequest
 from django.shortcuts import render
 from django.views.generic.list import ListView
